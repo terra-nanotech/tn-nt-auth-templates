@@ -25,6 +25,7 @@ ______________________________________________________________________
 - [Terra Nanotech Auth Templates](#terra-nanotech-auth-templates)
   - [Important Information](#important-information)
   - [Install](#install)
+  - [Requirements](#requirements)
 
 <!-- mdformat-toc end -->
 
@@ -85,3 +86,20 @@ if "tnnt_templates" in INSTALLED_APPS:
     TNNT_TEMPLATE_ENTITY_TYPE = "corporation"  # default: "alliance"
     TNNT_TEMPLATE_ENTITY_NAME = "My Awesome Corp/Alliance"  # your corp/alliance name
 ```
+
+<!-- requirements:generated:start -->
+
+## Requirements<a name="requirements"></a>
+
+> [!NOTE]
+>
+> All requirements except Python are installed or updated automatically if needed.
+>
+> If the required Alliance Auth version is higher than your installed version, update Alliance Auth manually first to prevent issues.
+
+| Requirement                                             | Version constraint |
+| ------------------------------------------------------- | ------------------ |
+| Python                                                  | `>=3.11,<3.15`     |
+| [Alliance Auth](https://pypi.org/project/allianceauth/) | `>=5.3,<6`         |
+
+<!-- requirements:generated:end -->
