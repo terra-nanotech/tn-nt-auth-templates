@@ -26,6 +26,9 @@ ______________________________________________________________________
   - [Important Information](#important-information)
   - [Install](#install)
   - [Requirements](#requirements)
+  - [Changelog](#changelog)
+    - [5.1.1 - 2026-11-10](#511-2026-11-10)
+      - [Changed](#changed)
 
 <!-- mdformat-toc end -->
 
@@ -103,3 +106,17 @@ if "tnnt_templates" in INSTALLED_APPS:
 | [Alliance Auth](https://pypi.org/project/allianceauth/) | `>=5.3,<6`         |
 
 <!-- requirements:generated:end -->
+
+<!-- changelog:generated:start -->
+
+## Changelog<a name="changelog"></a>
+
+### [5.1.1](https://github.com/terra-nanotech/tn-nt-auth-templates/compare/v5.1.0...v5.1.1) - 2026-11-10<a name="511-2026-11-10"></a>
+
+#### Changed<a name="changed"></a>
+
+- Update background image to match the Fractured Skies expansion
+
+See the [full changelog](https://github.com/terra-nanotech/tn-nt-auth-templates/blob/master/CHANGELOG.md).
+
+<!-- changelog:generated:end -->
