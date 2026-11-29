@@ -110,7 +110,9 @@ $(document).ready(() => {
 
         // Check if the element has overflow
         const {
-            overflow, horizontal, vertical
+            overflow,
+            horizontal,
+            vertical
         } = elementHasOverflow(element);
 
         // Only modify classes if the state has actually changed
