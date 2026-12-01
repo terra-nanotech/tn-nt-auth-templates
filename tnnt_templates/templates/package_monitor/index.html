@@ -16,18 +16,18 @@
                 </div>
 
                 <div class="modal-body">
-                    <p>
-                        {% blocktranslate with display_value=all_count|default:"?" %}
-                            Refreshing data for approx. {{ display_value }} distributions...
-                        {% endblocktranslate %}
-                    </p>
+                    <div id="modalLoadInfo" class="text-center">
+                        <p>
+                            <svg class="package-monitor-loading-spinner">
+                                <use href="#aa-loading-spinner"></use>
+                            </svg>
+                        </p>
 
-                    <div id="modalLoadInfo">
-                        <svg class="package-monitor-loading-spinner">
-                            <use href="#aa-loading-spinner"></use>
-                        </svg>
-
-                        <p class="text-muted"></p>
+                        <p class="text-muted">
+                            {% blocktranslate with display_value=all_count|default:"?" %}
+                                Refreshing data for approx. {{ display_value }} distributions...
+                            {% endblocktranslate %}
+                        </p>
                     </div>
 
                     <div id="modalLoadError"></div>

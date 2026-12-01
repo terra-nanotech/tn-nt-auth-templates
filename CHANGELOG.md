@@ -50,6 +50,7 @@ Section Order:
 
 ### Changed
 
+- Package Monitor update modal restyled
 - Border in top navigation adjusted
 
 ## [5.1.1] - 2026-11-10
