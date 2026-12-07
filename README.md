@@ -27,8 +27,9 @@ ______________________________________________________________________
   - [Install](#install)
   - [Requirements](#requirements)
   - [Changelog](#changelog)
-    - [5.1.1 - 2026-11-10](#511-2026-11-10)
+    - [5.2.0 - 2026-12-07](#520-2026-12-07)
       - [Changed](#changed)
+      - [Removed](#removed)
 
 <!-- mdformat-toc end -->
 
@@ -102,7 +103,7 @@ if "tnnt_templates" in INSTALLED_APPS:
 
 | Requirement                                             | Version constraint |
 | ------------------------------------------------------- | ------------------ |
-| Python                                                  | `>=3.11,<3.15`     |
+| Python                                                  | `>=3.12,<3.15`     |
 | [Alliance Auth](https://pypi.org/project/allianceauth/) | `>=5.3,<6`         |
 
 <!-- requirements:generated:end -->
@@ -111,11 +112,16 @@ if "tnnt_templates" in INSTALLED_APPS:
 
 ## Changelog<a name="changelog"></a>
 
-### [5.1.1](https://github.com/terra-nanotech/tn-nt-auth-templates/compare/v5.1.0...v5.1.1) - 2026-11-10<a name="511-2026-11-10"></a>
+### [5.2.0](https://github.com/terra-nanotech/tn-nt-auth-templates/compare/v5.1.1...v5.2.0) - 2026-12-07<a name="520-2026-12-07"></a>
 
 #### Changed<a name="changed"></a>
 
-- Update background image to match the Fractured Skies expansion
+- Package Monitor update modal restyled
+- Border in top navigation adjusted
+
+#### Removed<a name="removed"></a>
+
+- Support for Python 3.11
 
 See the [full changelog](https://github.com/terra-nanotech/tn-nt-auth-templates/blob/master/CHANGELOG.md).
 
