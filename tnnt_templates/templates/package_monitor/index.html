@@ -107,25 +107,8 @@
                 </table>
             </div>
 
-            <p class="text-muted">
-                {% if show_all_packages %}
-                    {% translate "Showing all known distribution packages." %}
-                {% else %}
-                    {% translate "Showing only distribution packages that contain an installed Django app." %}
-
-                    {% if include_packages %}
-                        {% translate "In addition these packages are shown:" %} {{ include_packages|join:", " }}
-                    {% endif %}
-                {% endif %}
-                <br>
-                {% blocktranslate %}
-                    The latest stable of a package is retrieved from PyPI.
-                    Will show as "?" if PyPI has no info about a package.
-                {% endblocktranslate %}
-            </p>
-
             {% if outdated_count %}
-                <span
+                <p
                     class="copy_to_clipboard"
                     data-clipboard-text="{{ outdated_install_command }}"
                     title="{{ outdated_install_command }}"
@@ -137,12 +120,53 @@
                         Command for installing all {{ count }} outdated packages
                     {% endblocktranslate %}
                     <i class="fa-regular fa-copy ms-2"></i>
-                </span>
+                </p>
             {% else %}
-                <span class="text-muted">
+                <p class="text-muted">
                     {% translate "No outdated packages to install." %}
-                </span>
+                </p>
             {% endif %}
+
+            {% if show_all_packages %}
+                <p class="text-muted">
+                    {% translate "Shows all known distribution packages." %}
+                </p>
+            {% else %}
+                <p class="text-muted">
+                    {% translate "Shows only distribution packages that contain an installed Django app." %}
+                </p>
+
+                {% if include_packages %}
+                    <p class="text-muted mb-0">
+                        {% translate "In addition these packages are shown:" %}
+                    </p>
+
+                    <ul class="text-muted">
+                        {% for package in include_packages %}
+                            <li>{{ package }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            {% endif %}
+
+            {% if exclude_packages %}
+                <p class="text-muted mb-0">
+                    {% translate "These packages are excluded:" %}
+                </p>
+
+                <ul class="text-muted">
+                    {% for package in exclude_packages %}
+                        <li>{{ package }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            <p class="text-muted">
+                {% blocktranslate %}
+                    The latest stable of a package is retrieved from PyPI.
+                    Will show as "?" if PyPI has no info about a package.
+                {% endblocktranslate %}
+            </p>
         </div>
     </div>
 {% endblock aa_package_monitor %}
