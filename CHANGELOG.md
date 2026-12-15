@@ -48,6 +48,10 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Changed
+
+- Template override for Package Monitor updated to match the latest version of the app
+
 ## [5.2.0] - 2026-12-07
 
 ### Changed
