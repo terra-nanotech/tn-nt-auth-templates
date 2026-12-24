@@ -108,19 +108,25 @@
             </div>
 
             {% if outdated_count %}
-                <p
-                    class="copy_to_clipboard"
-                    data-clipboard-text="{{ outdated_install_command }}"
-                    title="{{ outdated_install_command }}"
-                    data-bs-tooltip="aa-package-monitor"
-                >
+                <p>
                     {% blocktranslate count count=outdated_count %}
                         Command for installing one outdated package
                     {% plural %}
                         Command for installing all {{ count }} outdated packages
                     {% endblocktranslate %}
-                    <i class="fa-regular fa-copy ms-2"></i>
+                    <sup>
+                        <i
+                            class="fa-regular fa-copy ms-2 copy_to_clipboard"
+                            data-clipboard-text="{{ outdated_install_command }}"
+                            title="{{ outdated_install_command }}"
+                            data-bs-tooltip="aa-package-monitor"
+                        ></i>
+                    </sup>
                 </p>
+
+                <blockquote>
+                    <code>{{ outdated_install_command }}</code>
+                </blockquote>
             {% else %}
                 <p class="text-muted">
                     {% translate "No outdated packages to install." %}
@@ -207,7 +213,7 @@
             });
 
             // Render DataTable
-            const dt = new DataTable($('#tab_package_list'), {
+            const dt = new DataTable($('#tab_package_list'), { // jshint ignore:line
                 order: [[0, "asc"]],
                 ordering: { // See: https://datatables.net/reference/option/ordering
                     handler: true, // Enable ordering by clicking on column headers
@@ -259,10 +265,12 @@
                     }
                 ],
                 rowCallback: (row, data, index) => {
+                    // void unused parameters to avoid "unused variable" warnings
+                    void index;
+
                     if (data['is_outdated']) {
                         $(row).find('td:eq(1)').addClass('table-warning')
                         $(row).find('td:eq(2)').addClass('table-warning fw-bold')
-                        {# $(row).find('td:eq(2)').css('font-weight', 'bold') #}
                     }
                 },
                 initComplete: () => {
@@ -279,12 +287,15 @@
             });
 
             $('#modalRefreshingDistributions').on('show.bs.modal', event => {
+                // void unused parameter to avoid "unused variable" warnings
+                void event;
+
                 $('#modalLoadError').html('');
                 $('#modalLoadInfo').show();
 
                 $.get('{% url "package_monitor:refresh_distributions" %}')
                     .done(() => {
-                        window.location.reload(true);
+                        window.location.reload();
                     })
                     .fail(jqXHR => {
                         console.log(jqXHR);
