@@ -27,9 +27,8 @@ ______________________________________________________________________
   - [Install](#install)
   - [Requirements](#requirements)
   - [Changelog](#changelog)
-    - [5.2.0 - 2026-12-07](#520-2026-12-07)
+    - [5.2.1 - 2026-12-27](#521-2026-12-27)
       - [Changed](#changed)
-      - [Removed](#removed)
 
 <!-- mdformat-toc end -->
 
@@ -112,16 +111,11 @@ if "tnnt_templates" in INSTALLED_APPS:
 
 ## Changelog<a name="changelog"></a>
 
-### [5.2.0](https://github.com/terra-nanotech/tn-nt-auth-templates/compare/v5.1.1...v5.2.0) - 2026-12-07<a name="520-2026-12-07"></a>
+### [5.2.1](https://github.com/terra-nanotech/tn-nt-auth-templates/compare/v5.2.0...v5.2.1) - 2026-12-27<a name="521-2026-12-27"></a>
 
 #### Changed<a name="changed"></a>
 
-- Package Monitor update modal restyled
-- Border in top navigation adjusted
-
-#### Removed<a name="removed"></a>
-
-- Support for Python 3.11
+- Template override for Package Monitor updated to match the latest version of the app
 
 See the [full changelog](https://github.com/terra-nanotech/tn-nt-auth-templates/blob/master/CHANGELOG.md).
 
