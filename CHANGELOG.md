@@ -48,6 +48,10 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Fixed
+
+- ValueError: Missing staticfiles manifest entry for 'package_monitor/css/global.css'
+
 ## [5.2.1] - 2026-12-27
 
 ### Changed
