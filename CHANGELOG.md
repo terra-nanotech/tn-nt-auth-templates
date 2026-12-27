@@ -48,6 +48,8 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [5.2.1] - 2026-12-27
+
 ### Changed
 
 - Template override for Package Monitor updated to match the latest version of the app
@@ -1931,6 +1933,7 @@ run it with any version prior!**
 [5.1.0]: https://github.com/terra-nanotech/tn-nt-auth-templates/compare/v5.0.8...v5.1.0 "v5.1.0"
 [5.1.1]: https://github.com/terra-nanotech/tn-nt-auth-templates/compare/v5.1.0...v5.1.1 "v5.1.1"
 [5.2.0]: https://github.com/terra-nanotech/tn-nt-auth-templates/compare/v5.1.1...v5.2.0 "v5.2.0"
-[in development]: https://github.com/terra-nanotech/tn-nt-auth-templates/compare/v5.2.0...HEAD "In Development"
+[5.2.1]: https://github.com/terra-nanotech/tn-nt-auth-templates/compare/v5.2.0...v5.2.1 "v5.2.1"
+[in development]: https://github.com/terra-nanotech/tn-nt-auth-templates/compare/v5.2.1...HEAD "In Development"
 [keep a changelog]: http://keepachangelog.com/ "Keep a Changelog"
 [semantic versioning]: http://semver.org/ "Semantic Versioning"
