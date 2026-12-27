@@ -27,8 +27,8 @@ ______________________________________________________________________
   - [Install](#install)
   - [Requirements](#requirements)
   - [Changelog](#changelog)
-    - [5.2.1 - 2026-12-27](#521-2026-12-27)
-      - [Changed](#changed)
+    - [5.2.2 - 2026-12-27](#522-2026-12-27)
+      - [Fixed](#fixed)
 
 <!-- mdformat-toc end -->
 
@@ -111,11 +111,11 @@ if "tnnt_templates" in INSTALLED_APPS:
 
 ## Changelog<a name="changelog"></a>
 
-### [5.2.1](https://github.com/terra-nanotech/tn-nt-auth-templates/compare/v5.2.0...v5.2.1) - 2026-12-27<a name="521-2026-12-27"></a>
+### [5.2.2](https://github.com/terra-nanotech/tn-nt-auth-templates/compare/v5.2.1...v5.2.2) - 2026-12-27<a name="522-2026-12-27"></a>
 
-#### Changed<a name="changed"></a>
+#### Fixed<a name="fixed"></a>
 
-- Template override for Package Monitor updated to match the latest version of the app
+- ValueError: Missing staticfiles manifest entry for 'package_monitor/css/global.css'
 
 See the [full changelog](https://github.com/terra-nanotech/tn-nt-auth-templates/blob/master/CHANGELOG.md).
 
