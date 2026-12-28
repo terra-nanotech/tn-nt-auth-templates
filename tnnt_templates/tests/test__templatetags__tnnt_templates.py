@@ -11,12 +11,14 @@ from unittest.mock import patch
 # Django
 from django.template import Context, Template
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Templates: Terra Nanotech
 from tnnt_templates.templatetags.tnnt_templates import is_app_installed, startswith
-from tnnt_templates.tests import BaseTestCase
 
 
-class TestFilterStartsWith(BaseTestCase):
+class TestStartswith(NoSocketsTestCase):
     """
     Unit test class for the `startswith` template filter.
     """
@@ -105,7 +107,7 @@ class TestFilterStartsWith(BaseTestCase):
             startswith(12345, "12")
 
 
-class TestTagIsAppInstalled(BaseTestCase):
+class TestIsAppInstalled(NoSocketsTestCase):
     """
     Unit test class for the `is_app_installed` template tag.
     """

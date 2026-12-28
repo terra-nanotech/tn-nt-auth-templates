@@ -5,12 +5,14 @@ Tests for the theme auth hooks
 # Standard Library
 from unittest.mock import patch
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Templates: Terra Nanotech
-from tnnt_templates.tests import BaseTestCase
 from tnnt_templates.theme.terra_nanotech import auth_hooks
 
 
-class TerraNanotechThemeHookTests(BaseTestCase):
+class TestTerraNanotechThemeHook(NoSocketsTestCase):
     """
     Test the theme hook
     """
@@ -37,17 +39,6 @@ class TerraNanotechThemeHookTests(BaseTestCase):
         self.assertEqual(
             first=self.theme_hook.description, second="Terra Nanotech Corp Auth Theme"
         )
-
-    # def test_should_have_correct_number_of_css_and_js_files(self):
-    #     """
-    #     Test should have the correct number of css and js files
-    #
-    #     :return:
-    #     :rtype:
-    #     """
-    #
-    #     self.assertEqual(first=len(self.theme_hook.css), second=8)
-    #     self.assertEqual(first=len(self.theme_hook.js), second=4)
 
     def test_should_have_correct_header_padding(self):
         """

@@ -8,12 +8,14 @@ from unittest.mock import patch
 # Django
 from django.conf import settings
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Templates: Terra Nanotech
 from tnnt_templates.context_processors import tnnt_settings
-from tnnt_templates.tests import BaseTestCase
 
 
-class TestContextProcessorTnntSettings(BaseTestCase):
+class TestTnntSettings(NoSocketsTestCase):
     """
     Test the tnnt_settings context processor.
     """

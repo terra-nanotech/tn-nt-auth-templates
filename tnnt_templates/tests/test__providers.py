@@ -5,13 +5,15 @@ Test for the providers module.
 # Standard Library
 import logging
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Templates: Terra Nanotech
 from tnnt_templates import __title__
 from tnnt_templates.providers import AppLogger
-from tnnt_templates.tests import BaseTestCase
 
 
-class TestAppLogger(BaseTestCase):
+class TestAppLogger(NoSocketsTestCase):
     """
     Test the AppLogger provider.
     """

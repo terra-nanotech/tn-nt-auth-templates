@@ -6,12 +6,14 @@ Test cases for the functions in tnnt_templates.checks
 from django.conf import settings
 from django.test import override_settings
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Templates: Terra Nanotech
 from tnnt_templates.checks import check_mandatory_settings
-from tnnt_templates.tests import BaseTestCase
 
 
-class TestCheckMandatorySettings(BaseTestCase):
+class TestCheckMandatorySettings(NoSocketsTestCase):
     """
     Test the check_mandatory_settings function
     """

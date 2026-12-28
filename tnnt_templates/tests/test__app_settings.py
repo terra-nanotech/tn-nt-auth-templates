@@ -8,12 +8,14 @@ from unittest.mock import patch
 # Django
 from django.conf import settings
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Templates: Terra Nanotech
 from tnnt_templates.app_settings import AppSettings, _clean_setting
-from tnnt_templates.tests import BaseTestCase
 
 
-class TestHelperCleanSetting(BaseTestCase):
+class TestCleanSetting(NoSocketsTestCase):
     """
     Tests for the _clean_setting helper function
     """
@@ -210,7 +212,7 @@ class TestHelperCleanSetting(BaseTestCase):
         self.assertIsNone(result)
 
 
-class TestAppSettings(BaseTestCase):
+class TestAppSettings(NoSocketsTestCase):
     """
     Test the AppSettings class
     """
