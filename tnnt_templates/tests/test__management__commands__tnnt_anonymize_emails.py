@@ -9,13 +9,16 @@ from unittest.mock import patch
 # Django
 from django.test import override_settings
 
+# Alliance Auth
+from allianceauth.tests.auth_utils import AuthUtils
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Templates: Terra Nanotech
 from tnnt_templates.management.commands.tnnt_anonymize_emails import Command, get_input
-from tnnt_templates.tests import BaseTestCase
-from tnnt_templates.tests.utils import create_fake_user
+from tnnt_templates.tests import random_id
 
 
-class TestManagementCommandAnonymizeEmails(BaseTestCase):
+class TestCommand(NoSocketsTestCase):
     """
     Test cases for the management command to anonymizes user emails.
     """
@@ -51,7 +54,17 @@ class TestManagementCommandAnonymizeEmails(BaseTestCase):
         :rtype:
         """
 
-        self.user = create_fake_user(character_id=2001, character_name="Wesley Crusher")
+        self.user = AuthUtils.create_member(username="Wesley Crusher")
+        AuthUtils.add_main_character_2(
+            user=self.user,
+            name="Wesley Crusher",
+            character_id=random_id(),
+            corp_id=2001,
+            corp_name="Starfleet Command",
+            corp_ticker="SFC",
+            alliance_id=3001,
+            alliance_name="United Federation of Planets",
+        )
 
         self.user.email = "wesley.crusher@enterprise.space"
         self.user.save()
