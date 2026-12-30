@@ -1,5 +1,5 @@
 {% if perms.aa_forum.basic_access %}
-    {% load sri %}
+    {% load static tnnt_templates %}
 
     <div id="aa-forum-dashboard-widgets" class="aa-forum col-12 mb-3 collapse">
         {% if user_profile.show_unread_topics_dashboard_widget %}
@@ -23,7 +23,11 @@
         </script>
 
         {% include "aa_forum/bundles/aa-forum-css.html" %}
-        {% sri_static "tnnt_templates/theme/terra-nanotech/bootstrap5/css/community-app-fixes/aa-forum.min.css" %}
+
+        {% with aa_forum_css="tnnt_templates/theme/terra-nanotech/bootstrap5/css/community-app-fixes/aa-forum.min.css" %}
+            <link rel="stylesheet" href="{% static aa_forum_css %}"{% tnnt_templates_sri aa_forum_css %}>
+        {% endwith %}
+
         {% include "aa_forum/bundles/aa-forum-js.html" %}
         {% include "aa_forum/bundles/aa-forum-dashboard-widgets-js.html" %}
     </div>
