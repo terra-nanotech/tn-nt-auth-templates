@@ -48,6 +48,10 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Changed
+
+- Use AA template tag for Django SRI compatibility
+
 ## [5.2.2] - 2026-12-27
 
 ### Fixed

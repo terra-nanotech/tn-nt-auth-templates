@@ -1,6 +1,6 @@
 {% extends "package_monitor/base.html" %}
 
-{% load aa_i18n i18n static tnnt_templates %}
+{% load aa_i18n aa_sri i18n static tnnt_templates %}
 
 {% block aa_package_monitor %}
     <!-- Modal for Refreshing Distributions -->
@@ -315,6 +315,6 @@
     {% include 'bundles/datatables-2-columncontrol-css-bs5.html' %}
 
     {% with package_list_css="package_monitor/css/package_list.css" %}
-        <link rel="stylesheet" href="{% static package_list_css %}"{% tnnt_templates_sri package_list_css %}>
+        <link rel="stylesheet" href="{% static package_list_css %}"{% aa_sri package_list_css %}>
     {% endwith %}
 {% endblock extra_css %}

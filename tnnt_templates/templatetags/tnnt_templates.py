@@ -2,13 +2,8 @@
 Template filter for Terra Nanotech templates
 """
 
-# Third Party
-from sri.templatetags import sri
-
 # Django
 from django.apps import apps
-from django.conf import settings
-from django.forms.utils import flatatt
 from django.template.defaulttags import register
 
 
@@ -24,7 +19,7 @@ def startswith(haystack, needle):
     Usage:
         {% load tnnt_templates %}
 
-        {% if string|starts_with:"substring" %}
+        {% if string|startswith:"substring" %}
             <!-- Render content if the string starts with the substring -->
         {% endif %}
 
@@ -63,25 +58,3 @@ def is_app_installed(app_name):
     """
 
     return apps.is_installed(app_name)
-
-
-@register.simple_tag
-def tnnt_templates_sri(path: str) -> str:
-    """
-    Template tag :: get SRI attributes for a static file
-    example: <script src="{% static 'js/app.js' %}" {% tnnt_templates_sri 'js/app.js' %}></script>
-
-    :param path:
-    :return:
-    """
-
-    if hasattr(sri, "sri_attrs"):
-        return sri.sri_attrs(path)
-
-    # AA 5 uses django-sri < 1, which provides the hash separately.
-    if not getattr(settings, "USE_SRI", not settings.DEBUG):
-        return ""
-
-    return flatatt(
-        {"integrity": sri.sri_integrity_static(path), "crossorigin": "anonymous"}
-    )
