@@ -1,14 +1,21 @@
-{% load sri tnnt_templates %}
+{% load aa_sri static tnnt_templates %}
 
 <!-- Terra Nanotech Theme JS -->
 {% include "bundles/bootstrap-js-bs5.html" %}
 
 {% if request.path and request.path|startswith:"/forum/" %}
     <!-- AA-Forum related JS -->
-    {% sri_static "tnnt_templates/libs/highlightjs-copy/1.0.6/highlightjs-copy.min.js" %}
-    {% sri_static "tnnt_templates/javascript/highlight.min.js" type="module" %}
+    {% with highlightjs_copy_js="tnnt_templates/libs/highlightjs-copy/1.0.6/highlightjs-copy.min.js" %}
+        <script src="{% static highlightjs_copy_js %}"{% aa_sri highlightjs_copy_js %}></script>
+    {% endwith %}
+
+    {% with highlight_js="tnnt_templates/javascript/highlight.min.js" %}
+        <script src="{% static highlight_js %}" type="module"{% aa_sri highlight_js %}></script>
+    {% endwith %}
     <!-- AA-Forum related JS Ends -->
 {% endif %}
 
-{% sri_static "tnnt_templates/javascript/terra-nanotech.min.js" %}
+{% with terra_nanotech_js="tnnt_templates/javascript/terra-nanotech.min.js" %}
+    <script src="{% static terra_nanotech_js %}"{% aa_sri terra_nanotech_js %}></script>
+{% endwith %}
 <!-- Terra Nanotech Theme JS Ends -->

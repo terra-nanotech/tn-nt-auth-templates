@@ -1,37 +1,45 @@
-{% load sri tnnt_templates %}
+{% load aa_sri static tnnt_templates %}
 
 {% with community_base="tnnt_templates/theme/terra-nanotech/bootstrap5/css/community-app-fixes/" libs_base="tnnt_templates/libs/" %}
     <!-- Terra Nanotech Theme Base Bootswatch CSS -->
-    {% sri_static libs_base|add:"bootswatch/v5.3.8/css/bootstrap.min.css" %}
+    <link rel="stylesheet" href="{% static libs_base|add:'bootswatch/v5.3.8/css/bootstrap.min.css' %}"{% aa_sri libs_base|add:"bootswatch/v5.3.8/css/bootstrap.min.css" %}>
     <!-- Terra Nanotech Theme Base Bootswatch CSS Ends -->
 
     <!-- Terra Nanotech Theme CSS -->
-    {% sri_static "tnnt_templates/theme/terra-nanotech/bootstrap5/css/terra-nanotech-defaults.min.css" %}
-    {% sri_static "tnnt_templates/theme/terra-nanotech/bootstrap5/css/terra-nanotech-fonts.min.css" %}
-    {% sri_static "tnnt_templates/theme/terra-nanotech/bootstrap5/css/terra-nanotech.min.css" %}
+    {% with terra_nanotech_defaults_css="tnnt_templates/theme/terra-nanotech/bootstrap5/css/terra-nanotech-defaults.min.css" %}
+        <link rel="stylesheet" href="{% static terra_nanotech_defaults_css %}"{% aa_sri terra_nanotech_defaults_css %}>
+    {% endwith %}
+
+    {% with terra_nanotech_fonts_css="tnnt_templates/theme/terra-nanotech/bootstrap5/css/terra-nanotech-fonts.min.css" %}
+        <link rel="stylesheet" href="{% static terra_nanotech_fonts_css %}"{% aa_sri terra_nanotech_fonts_css %}>
+    {% endwith %}
+
+    {% with terra_nanotech_css="tnnt_templates/theme/terra-nanotech/bootstrap5/css/terra-nanotech.min.css" %}
+        <link rel="stylesheet" href="{% static terra_nanotech_css %}"{% aa_sri terra_nanotech_css %}>
+    {% endwith %}
 
     {% if request.path|default:''|startswith:"/forum/" %}
         <!-- AA Forum related CSS -->
-        {% sri_static libs_base|add:"fira-code/6.2.0/fira_code.min.css" %}
-        {% sri_static libs_base|add:"highlightjs/11.10.0/styles/github-dark.min.css" %}
-        {% sri_static libs_base|add:"highlightjs-copy/1.0.6/highlightjs-copy.min.css" %}
+        <link rel="stylesheet" href="{% static libs_base|add:'fira-code/6.2.0/fira_code.min.css' %}"{% aa_sri libs_base|add:'fira-code/6.2.0/fira_code.min.css' %}>
+        <link rel="stylesheet" href="{% static libs_base|add:'highlightjs/11.10.0/styles/github-dark.min.css' %}"{% aa_sri libs_base|add:'highlightjs/11.10.0/styles/github-dark.min.css' %}>
+        <link rel="stylesheet" href="{% static libs_base|add:'highlightjs-copy/1.0.6/highlightjs-copy.min.css' %}"{% aa_sri libs_base|add:'highlightjs-copy/1.0.6/highlightjs-copy.min.css' %}>
 
-        {% sri_static community_base|add:"aa-forum.min.css" %}
-        {% sri_static community_base|add:"ckeditor-5.min.css" %}
+        <link rel="stylesheet" href="{% static community_base|add:'aa-forum.min.css' %}"{% aa_sri community_base|add:'aa-forum.min.css' %}>
+        <link rel="stylesheet" href="{% static community_base|add:'ckeditor-5.min.css' %}"{% aa_sri community_base|add:'ckeditor-5.min.css' %}>
         <!-- AA Forum related CSS Ends -->
     {% elif request.path|default:''|startswith:"/bulletin-board/" %}
-        {% sri_static community_base|add:"ckeditor-5.min.css" %}
+        <link rel="stylesheet" href="{% static community_base|add:'ckeditor-5.min.css' %}"{% aa_sri community_base|add:'ckeditor-5.min.css' %}>
     {% elif request.path|default:''|startswith:"/sovereignty-timer/" %}
         <!-- AA Sovereignty Timer related CSS -->
-        {% sri_static community_base|add:"aa-sov-timer.min.css" %}
+        <link rel="stylesheet" href="{% static community_base|add:'aa-sov-timer.min.css' %}"{% aa_sri community_base|add:'aa-sov-timer.min.css' %}>
         <!-- AA Sovereignty Timer related CSS Ends -->
     {% elif request.path|default:''|startswith:"/ship-replacement/" %}
         <!-- AA SRP related CSS -->
-        {% sri_static community_base|add:"aa-srp.min.css" %}
+        <link rel="stylesheet" href="{% static community_base|add:'aa-srp.min.css' %}"{% aa_sri community_base|add:'aa-srp.min.css' %}>
         <!-- AA SRP related CSS Ends -->
     {% elif request.path|default:''|startswith:"/package_monitor/" %}
         <!-- AA Package Monitor related CSS -->
-        {% sri_static community_base|add:"aa-package-monitor.min.css" %}
+        <link rel="stylesheet" href="{% static community_base|add:'aa-package-monitor.min.css' %}"{% aa_sri community_base|add:'aa-package-monitor.min.css' %}>
         <!-- AA Package Monitor related CSS Ends -->
     {% endif %}
 {% endwith %}

@@ -19,7 +19,7 @@ def startswith(haystack, needle):
     Usage:
         {% load tnnt_templates %}
 
-        {% if string|starts_with:"substring" %}
+        {% if string|startswith:"substring" %}
             <!-- Render content if the string starts with the substring -->
         {% endif %}
 

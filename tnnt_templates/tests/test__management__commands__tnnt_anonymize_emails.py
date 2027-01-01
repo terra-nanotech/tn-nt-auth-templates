@@ -15,7 +15,7 @@ from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA Templates: Terra Nanotech
 from tnnt_templates.management.commands.tnnt_anonymize_emails import Command, get_input
-from tnnt_templates.tests import random_id
+from tnnt_templates.tests.fixtures.randomise import random_id
 
 
 class TestCommand(NoSocketsTestCase):

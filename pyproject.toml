@@ -52,6 +52,7 @@ urls.Changelog = "https://github.com/terra-nanotech/tn-nt-auth-templates/blob/ma
 urls.Codecov = "https://codecov.io/gh/terra-nanotech/tn-nt-auth-templates"
 urls.Documentation = "https://github.com/terra-nanotech/tn-nt-auth-templates/blob/master/README.md"
 urls.GitHub = "https://github.com/terra-nanotech/tn-nt-auth-templates"
+urls.Tracker = "https://github.com/terra-nanotech/tn-nt-auth-templates/issues"
 
 [tool.hatch]
 version.path = "tnnt_templates/__init__.py"

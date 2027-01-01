@@ -15,7 +15,10 @@ from django.template import Context, Template
 from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA Templates: Terra Nanotech
-from tnnt_templates.templatetags.tnnt_templates import is_app_installed, startswith
+from tnnt_templates.templatetags.tnnt_templates import (
+    is_app_installed,
+    startswith,
+)
 
 
 class TestStartswith(NoSocketsTestCase):
